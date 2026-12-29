@@ -38,7 +38,13 @@ flowchart TD
 ```
 
 The mock gateway runs in Docker on port 8000. The live gateway runs on the Windows host on port 8001, allowing direct access to local Ollama on loopback. Docker Prometheus scrapes both gateways as separate jobs. Jaeger receives spans over OTLP HTTP from the container and host.
+## Live Provider Failover
 
+![Live Failover](docs/screenshots/Screenshot%202026-12-30%20022433.png)
+
+## Distributed Tracing
+
+![Jaeger Trace](docs/screenshots/Screenshot%202026-12-30%20022339.png)
 ## Providers and routing
 
 | Provider | Adapter | Validation |
