@@ -1,0 +1,18 @@
+{
+  "demo": true,
+  "timeout_seconds": 1,
+  "circuit_failures": 2,
+  "circuit_cooldown_seconds": 15,
+  "teams": {
+    "engineering": {"key_env":"DEMO_AI_KEY","demo_key":"demo-ai-local","rpm":30,"burst":5,"monthly_budget_microusd":5000000,"allowed_routes":["general","resilient","all-down","timeout"]},
+    "research": {"key_env":"DEMO_RESEARCH_KEY","demo_key":"demo-research-local","rpm":10,"burst":2,"monthly_budget_microusd":2000000,"allowed_routes":["general","resilient"]}
+  },
+  "targets": {
+    "mock-primary":{"kind":"mock","model":"mock-primary","input_microusd_per_token":0.5,"output_microusd_per_token":2},
+    "mock-backup":{"kind":"mock","model":"mock-backup","input_microusd_per_token":1,"output_microusd_per_token":3},
+    "mock-outage":{"kind":"mock","model":"mock-outage","mock_mode":"unavailable","input_microusd_per_token":0.5,"output_microusd_per_token":2},
+    "mock-secondary-outage":{"kind":"mock","model":"mock-secondary-outage","mock_mode":"rate_limit","input_microusd_per_token":1,"output_microusd_per_token":3},
+    "mock-timeout":{"kind":"mock","model":"mock-timeout","mock_mode":"timeout","input_microusd_per_token":0.5,"output_microusd_per_token":2}
+  },
+  "routes":{"general":["mock-primary","mock-backup"],"resilient":["mock-outage","mock-backup"],"all-down":["mock-outage","mock-secondary-outage"],"timeout":["mock-timeout","mock-backup"]}
+}

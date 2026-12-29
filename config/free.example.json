@@ -1,0 +1,39 @@
+{
+  "demo": false,
+  "timeout_seconds": 90,
+  "circuit_failures": 2,
+  "circuit_cooldown_seconds": 30,
+  "teams": {
+    "free-demo": {
+      "key_env": "FREE_GATEWAY_KEY",
+      "rpm": 5,
+      "burst": 2,
+      "monthly_budget_microusd": 0,
+      "allowed_routes": ["general", "cloud-only", "local-only", "local-first"]
+    }
+  },
+  "targets": {
+    "groq-cloud": {
+      "kind": "groq",
+      "model": "openai/gpt-oss-20b",
+      "model_env": "GROQ_MODEL",
+      "key_env": "GROQ_API_KEY",
+      "input_microusd_per_token": 0,
+      "output_microusd_per_token": 0
+    },
+    "ollama-local": {
+      "kind": "ollama",
+      "model": "qwen2.5:1.5b",
+      "model_env": "OLLAMA_MODEL",
+      "url": "http://127.0.0.1:11434/api/chat",
+      "input_microusd_per_token": 0,
+      "output_microusd_per_token": 0
+    }
+  },
+  "routes": {
+    "general": ["groq-cloud", "ollama-local"],
+    "cloud-only": ["groq-cloud"],
+    "local-only": ["ollama-local"],
+    "local-first": ["ollama-local", "groq-cloud"]
+  }
+}

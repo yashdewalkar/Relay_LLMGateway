@@ -1,0 +1,305 @@
+{
+  "started_utc": "2026-12-23T16:47:11.049111+00:00",
+  "route": "resilient",
+  "concurrency": 1,
+  "scheduled_interval_seconds": 2.1,
+  "notes": [
+    "Mock-only local demo; no real LLM performance conclusion is implied.",
+    "Per-request latency includes network and gateway processing, but not time waiting for the concurrency semaphore.",
+    "P95 uses nearest rank. Small samples are imprecise.",
+    "Throughput includes pacing and concurrency limits; HTTP 429 is intentional in burst tests.",
+    "Circuit breaker state is shared by requests within this gateway process; prior traffic can change results."
+  ],
+  "summary": {
+    "requests": 15,
+    "successful": 15,
+    "success_pct": 100.0,
+    "http_status_counts": {
+      "200": 15
+    },
+    "error_counts": {},
+    "successful_target_counts": {
+      "mock-backup": 15
+    },
+    "successful_fallback_responses": 15,
+    "successful_fallback_pct": 100.0,
+    "elapsed_seconds": 29.431,
+    "completed_requests_per_second": 0.51,
+    "all_responses_p50_ms": 7.106,
+    "all_responses_p95_ms": 9.173,
+    "successful_responses_p50_ms": 7.106,
+    "successful_responses_p95_ms": 9.173
+  },
+  "records": [
+    {
+      "request": 1,
+      "latency_ms": 6.074,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "upstream_503"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "latency_ms": 7.874,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "latency_ms": 7.106,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 4,
+      "latency_ms": 9.042,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 5,
+      "latency_ms": 6.005,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 6,
+      "latency_ms": 8.671,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 7,
+      "latency_ms": 5.486,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 8,
+      "latency_ms": 6.072,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 9,
+      "latency_ms": 7.369,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "upstream_503"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 10,
+      "latency_ms": 7.999,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 11,
+      "latency_ms": 6.369,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 12,
+      "latency_ms": 7.532,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 13,
+      "latency_ms": 6.066,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 14,
+      "latency_ms": 6.32,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 15,
+      "latency_ms": 9.173,
+      "status": 200,
+      "target": "mock-backup",
+      "provider": "mock",
+      "fallback_used": true,
+      "attempts": [
+        {
+          "target": "mock-outage",
+          "outcome": "circuit_open"
+        },
+        {
+          "target": "mock-backup",
+          "outcome": "success"
+        }
+      ]
+    }
+  ]
+}

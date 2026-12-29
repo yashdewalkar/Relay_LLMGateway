@@ -1,0 +1,198 @@
+{
+  "started_utc": "2026-12-23T16:50:05.509929+00:00",
+  "route": "general",
+  "concurrency": 10,
+  "scheduled_interval_seconds": 0.0,
+  "notes": [
+    "Mock-only local demo; no real LLM performance conclusion is implied.",
+    "Per-request latency includes network and gateway processing, but not time waiting for the concurrency semaphore.",
+    "P95 uses nearest rank. Small samples are imprecise.",
+    "Throughput includes pacing and concurrency limits; HTTP 429 is intentional in burst tests.",
+    "Circuit breaker state is shared by requests within this gateway process; prior traffic can change results."
+  ],
+  "summary": {
+    "requests": 20,
+    "successful": 5,
+    "success_pct": 25.0,
+    "http_status_counts": {
+      "200": 5,
+      "429": 15
+    },
+    "error_counts": {
+      "rate_limit": 15
+    },
+    "successful_target_counts": {
+      "mock-primary": 5
+    },
+    "successful_fallback_responses": 0,
+    "successful_fallback_pct": 0.0,
+    "elapsed_seconds": 0.074,
+    "completed_requests_per_second": 270.95,
+    "all_responses_p50_ms": 25.552,
+    "all_responses_p95_ms": 50.406,
+    "successful_responses_p50_ms": 50.346,
+    "successful_responses_p95_ms": 52.505
+  },
+  "records": [
+    {
+      "request": 1,
+      "latency_ms": 15.696,
+      "status": 200,
+      "target": "mock-primary",
+      "provider": "mock",
+      "fallback_used": false,
+      "attempts": [
+        {
+          "target": "mock-primary",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 2,
+      "latency_ms": 48.811,
+      "status": 200,
+      "target": "mock-primary",
+      "provider": "mock",
+      "fallback_used": false,
+      "attempts": [
+        {
+          "target": "mock-primary",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 3,
+      "latency_ms": 50.406,
+      "status": 200,
+      "target": "mock-primary",
+      "provider": "mock",
+      "fallback_used": false,
+      "attempts": [
+        {
+          "target": "mock-primary",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 4,
+      "latency_ms": 50.346,
+      "status": 200,
+      "target": "mock-primary",
+      "provider": "mock",
+      "fallback_used": false,
+      "attempts": [
+        {
+          "target": "mock-primary",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 5,
+      "latency_ms": 52.505,
+      "status": 200,
+      "target": "mock-primary",
+      "provider": "mock",
+      "fallback_used": false,
+      "attempts": [
+        {
+          "target": "mock-primary",
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "request": 6,
+      "latency_ms": 38.765,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 7,
+      "latency_ms": 40.089,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 8,
+      "latency_ms": 41.684,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 9,
+      "latency_ms": 40.991,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 10,
+      "latency_ms": 42.817,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 11,
+      "latency_ms": 21.481,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 12,
+      "latency_ms": 16.145,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 13,
+      "latency_ms": 15.519,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 14,
+      "latency_ms": 22.467,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 15,
+      "latency_ms": 16.088,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 16,
+      "latency_ms": 27.753,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 17,
+      "latency_ms": 23.35,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 18,
+      "latency_ms": 14.103,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 19,
+      "latency_ms": 16.439,
+      "status": 429,
+      "error": "rate_limit"
+    },
+    {
+      "request": 20,
+      "latency_ms": 19.496,
+      "status": 429,
+      "error": "rate_limit"
+    }
+  ]
+}

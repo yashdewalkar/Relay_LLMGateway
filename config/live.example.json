@@ -1,0 +1,16 @@
+{
+  "demo": false,
+  "timeout_seconds": 15,
+  "circuit_failures": 3,
+  "circuit_cooldown_seconds": 30,
+  "teams": {
+    "engineering":{"key_env":"ENGINEERING_GATEWAY_KEY","rpm":60,"burst":10,"monthly_budget_microusd":10000000,"allowed_routes":["general"]},
+    "local-only":{"key_env":"LOCAL_GATEWAY_KEY","rpm":30,"burst":5,"monthly_budget_microusd":0,"allowed_routes":["private"]}
+  },
+  "targets": {
+    "openai":{"kind":"openai","model":"SET_OPENAI_MODEL","model_env":"OPENAI_MODEL","key_env":"OPENAI_API_KEY","input_microusd_per_token":0.5,"output_microusd_per_token":2},
+    "anthropic":{"kind":"anthropic","model":"SET_ANTHROPIC_MODEL","model_env":"ANTHROPIC_MODEL","key_env":"ANTHROPIC_API_KEY","input_microusd_per_token":3,"output_microusd_per_token":15},
+    "ollama":{"kind":"ollama","model":"SET_OLLAMA_MODEL","model_env":"OLLAMA_MODEL","url":"http://localhost:11434/api/chat","input_microusd_per_token":0,"output_microusd_per_token":0}
+  },
+  "routes":{"general":["openai","anthropic","ollama"],"private":["ollama"]}
+}
